@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Eman 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Funky + Enjoyable Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(270deg,
+        #ffb6c1,
+        #ff6f91,
+        #ff4d6d,
+        #ff8fab,
+        #ffd6e8
+    );
+    background-size: 600% 600%;
+    animation: bgMove 18s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Quicksand', sans-serif;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Soft floating light particles */
+.particle{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:rgba(255,255,255,0.6);
+    border-radius:50%;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:0}
+    10%{opacity:1}
+    100%{transform:translateY(-120vh); opacity:0}
+}
+
+/* Main Card */
+.card{
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    border-radius:30px;
+    padding:35px 28px;
+    width:90%;
+    max-width:420px;
+    text-align:center;
+    color:white;
+    box-shadow: 0 0 40px rgba(255,0,100,0.25);
+    animation: scaleIn 1.5s ease;
+}
+
+@keyframes scaleIn{
+    from{transform:scale(0.6); opacity:0}
+    to{transform:scale(1); opacity:1}
+}
+
+/* Heading */
+h1{
+    font-family:'Pacifico', cursive;
+    font-size:32px;
+    margin-bottom:15px;
+    text-shadow: 0 0 12px rgba(255,255,255,0.6);
+}
+
+/* Message text */
+.message{
+    font-size:16px;
+    line-height:1.6;
+    margin-top:10px;
+    min-height:140px;
+}
+
+/* Button */
+.play-btn{
+    margin-top:22px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(135deg,#ff4d6d,#ff8fab);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    box-shadow: 0 0 20px rgba(255,0,100,0.4);
+    transition:0.3s;
+}
+
+.play-btn:hover{
+    transform:scale(1.08);
+}
+
+/* Music Icon */
+.music-icon{
+    font-size:18px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+    100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating particles -->
+<script>
+for(let i=0;i<40;i++){
+    let p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random()*100 + "vw";
+    p.style.animationDuration = (6 + Math.random()*10) + "s";
+    p.style.animationDelay = Math.random()*5 + "s";
+    document.body.appendChild(p);
+}
+</script>
+
+<div class="card">
+    <h1>HAPPY BIRTHDAY EMAN 🎂</h1>
+
+    <div class="message" id="text"></div>
+
+    <button class="play-btn" onclick="playMusic()">
+        <span class="music-icon">🎵</span>
+        Play Music
+    </button>
+</div>
+
+<audio id="music" loop>
+    <source src="vertigo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const lines = [
+    "Happy Birthday, Eman. 🎂✨",
+    "",
+    "You are calm in chaos,",
+    "peace in noise,",
+    "and warmth in cold moments.",
+    "",
+    "May this year bring you happiness,",
+    "growth,",
+    "peace of mind,",
+    "and everything your heart quietly wishes for.",
+    "",
+    "May your life always feel this beautiful."
+];
+
+let i=0,j=0;
+const speed=35;
+const box=document.getElementById("text");
+
+function typeEffect(){
+    if(i<lines.length){
+        if(j<lines[i].length){
+            box.innerHTML += lines[i].charAt(j);
+            j++;
+            setTimeout(typeEffect,speed);
+        }else{
+            box.innerHTML += "<br>";
+            i++; j=0;
+            setTimeout(typeEffect,300);
+        }
+    }
+}
+typeEffect();
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
